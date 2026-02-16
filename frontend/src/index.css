@@ -9,6 +9,12 @@
 
 body{
   min-height: 100vh;
+  
+}
+
+/* Prevent page-level horizontal overflow (fixes extra white area on small screens) */
+html, body {
+  overflow-x: hidden;
 }
 
 a{
@@ -17,7 +23,7 @@ a{
 }
 
 .app{
-  width: 80%;
+  width: 90%;
   margin: auto;
 }
 
