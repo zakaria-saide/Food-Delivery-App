@@ -3,26 +3,28 @@ import './Navbar.css'
 import { assets } from '../../assets/assets'
 import { Link } from 'react-router-dom'
 
-const Navbar = () => {
+const Navbar = ({ setShowLogin }) => {
 
     const [menu,setMenu] = useState("")
 
   return (
     <div className='navbar'>
-      <img src={assets.logo} alt="" className="logo" />
+      <Link to='/'>
+        <img src={assets.logo} alt="" className="logo" />      
+      </Link>
       <ul className="navbar-menu">
-        <Link to='/' onClick={()=>{setMenu('Home')}} className={menu === 'Home' ? 'active':''}>Home</li>
-        <a href='#explore-menu' onClick={()=>{setMenu('Menu')}} className={menu === 'Menu' ? 'active':''}>Menu</li>
-        <a href='#app-download' onClick={()=>{setMenu('Mobile-app')}} className={menu === 'Mobile-app' ? 'active':''}>Mobile-app</li>
-        <a href='#footer' onClick={()=>{setMenu('Contact us')}} className={menu === 'Contact us' ? 'active':''}>Contact us</li>
+        <Link to='/' onClick={()=>{setMenu('Home')}} className={menu === 'Home' ? 'active':''}>Home</Link>
+        <a href='#explore-menu' onClick={()=>{setMenu('Menu')}} className={menu === 'Menu' ? 'active':''}>Menu</a>
+        <a href='#app-download' onClick={()=>{setMenu('Mobile-app')}} className={menu === 'Mobile-app' ? 'active':''}>Mobile-app</a>
+        <a href='#footer' onClick={()=>{setMenu('Contact us')}} className={menu === 'Contact us' ? 'active':''}>Contact us</a>
       </ul>
       <div className="navbar-right">
         <img src={assets.search_icon} alt="" className="search-icon" />
         <div className="navbar-basket-icon">
-            <img src={assets.basket_icon} alt="" />
+          <Link to='/cart' ><img src={assets.basket_icon} alt="" /></Link>
             <div className="dot"></div>
         </div>
-        <button>Sign In</button>
+        <button onClick={()=>{setShowLogin(true)}}>Sign In</button>
       </div>
     </div>
   )
