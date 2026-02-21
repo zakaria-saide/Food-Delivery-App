@@ -10,12 +10,14 @@
 
 body{
   min-height: 100vh;
-  
+  display: flex;
+  flex-direction: column;
 }
 
-/* Prevent page-level horizontal overflow (fixes extra white area on small screens) */
-html, body {
-  overflow-x: hidden;
+#root {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 a{
@@ -26,6 +28,7 @@ a{
 .app{
   width: 90%;
   margin: auto;
+  flex: 1;
 }
 
 @keyframes fadeIn {
@@ -36,3 +39,4 @@ a{
     opacity: 1;
   }
 }
+
